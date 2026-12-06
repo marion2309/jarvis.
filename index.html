@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A"><title>Jarvis – Personal AI</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B1F3A'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%2322C55E'/%3E%3C/svg%3E">
+<style>
+:root{--g:#22C55E;--b:#38BDF8;--a:#F59E0B;--t:#eef4ff;--m:#a9bedc}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:var(--t);display:flex;flex-direction:column;
+background:radial-gradient(ellipse at 15% 0%,#1d5fb866,transparent 50%),radial-gradient(ellipse at 95% 25%,#22C55E2e,transparent 45%),linear-gradient(#050d1f,#0B1F3A) fixed}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:#08162bd9;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14;font-weight:800;font-size:20px}
+header .sp{flex:1}.orb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,var(--g) 30%,transparent 32%),conic-gradient(var(--b),#0B1F3A,var(--b));animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{background:#ffffff12;color:var(--t);border:1px solid #ffffff22;border-radius:18px;padding:6px 14px;cursor:pointer;font-size:14px}
+#log{flex:1;overflow:auto;padding:14px 16px;max-width:760px;width:100%;margin:auto}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.45;word-wrap:break-word}
+.me{background:linear-gradient(135deg,#22C55E,#16a34a);color:#04230f;margin-left:auto;border-bottom-right-radius:4px}
+.ai{background:rgba(18,48,90,.75);border:1px solid #ffffff14;border-bottom-left-radius:4px}
+.act{display:inline-block;background:#ffffff14;border:1px solid var(--b);color:var(--t);border-radius:14px;padding:8px 14px;margin:4px 6px 4px 0;text-decoration:none;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 8px;max-width:760px;margin:auto;width:100%}
+.chips button{background:#ffffff10;color:var(--t);border:1px solid #ffffff22;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
+#bar{display:flex;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#08162bee;border-top:1px solid #ffffff1a}
+#in{flex:1;background:#0a1830;color:var(--t);border:1px solid #ffffff22;border-radius:22px;padding:12px 16px;font-size:16px;outline:0;min-width:0}
+.rb{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:#ffffff14;color:var(--t);flex:none}
+.rb.on{background:#EF4444;animation:pu 1s infinite}.rb.send{background:var(--g);color:#04230f}
+@keyframes pu{50%{box-shadow:0 0 0 8px #ef444455}}
+dialog{background:#0f2748;color:var(--t);border:1px solid #ffffff2a;border-radius:18px;padding:20px;max-width:420px;width:92%}
+dialog::backdrop{background:#000a}dialog label{display:block;margin:12px 0 4px;color:var(--m);font-size:13px}
+dialog input,dialog select{width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff2a;background:#0a1830;color:var(--t);font-size:15px}
+.btn{background:var(--g);color:#04230f;border:0;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;margin:12px 6px 0 0}.btn.alt{background:#ffffff14;color:var(--t)}
+small{color:var(--m)}
+</style></head><body>
+<header><div class="orb"></div>Jarvis<span class="sp"></span><button class="pill" id="inst" hidden>⬇ Install</button><button class="pill" id="set">⚙️</button></header>
+<div id="log"></div>
+<div class="chips" id="chips"></div>
+<div id="bar"><button class="rb" id="wake" title="Hands-free: say 'Jarvis, ...'">👂</button><input id="in" placeholder="Ask Jarvis or give a command…" autocomplete="off"><button class="rb" id="mic">🎤</button><button class="rb send" id="go">➤</button></div>
+<dialog id="dlg"><h3 style="margin:0">Settings</h3>
+<label>Gemini API key (free at aistudio.google.com, stored only on this device)</label><input id="key" type="password" placeholder="AIza...">
+<label>Model</label><input id="model">
+<label>Voice / language</label><select id="lang"><option value="en-IN">English (India)</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="en-US">English (US)</option></select>
+<label><input type="checkbox" id="spk" style="width:auto"> Speak replies aloud</label>
+<button class="btn" id="save">Save</button><button class="btn alt" id="wipe">Clear notes &amp; chat</button><button class="btn alt" id="x">Close</button>
+<p><small>Your key is sent only to Google. Don't use this on shared devices, and check Google's terms on free-tier data use.</small></p></dialog>
+<script src="app.js"></script></body></html>
